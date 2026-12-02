@@ -181,7 +181,11 @@ sourceSets.main {
 }
 
 neoForge.ideSyncTask(generateModMetadata)
-
+tasks.configureEach {
+    if (name == "createMinecraftArtifacts") {
+        dependsOn(generateModMetadata)
+    }
+}
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
 }
